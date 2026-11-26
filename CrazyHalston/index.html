@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HALSTON — El Juicio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════ MENÚ ═══════ -->
+  <div id="menu-screen">
+    <div class="menu-overlay"></div>
+    <div class="menu-line"></div>
+    <div class="menu-logo">HALSTON</div>
+    <div class="menu-sub">CADA DECISIÓN ES UN TRAJE A MEDIDA</div>
+    <div class="menu-line"></div>
+    <p class="menu-desc">
+      Gestiona tu imperio. Elige entre el taller y la fiesta.<br>
+      Un paso en falso y lo pierdes todo.
+    </p>
+    <button class="btn-start" onclick="startWithTutorial()">COMENZAR</button>
+    <button id="settings-btn" onclick="toggleSettings()">⚙️</button>
+    <div id="settings-panel">
+      <div class="sett-title">AJUSTES</div>
+      <div class="sett-row" onclick="toggleMute()">
+        <span class="sett-label">Sonido</span>
+        <span id="sett-mute-icon">🔊</span>
+      </div>
+      <div class="sett-row sett-disabled">
+        <span class="sett-label">Idioma</span>
+        <span>ES</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ JUEGO ═══════ -->
+  <div id="game-screen">
+
+    <div id="tutorial-overlay">
+      <div id="tuto-hole"></div>
+      <div id="tuto-tip">
+        <div id="tuto-text"></div>
+        <div id="tuto-nav">
+          <span id="tuto-pg"></span>
+          <button id="tuto-btn">SIGUIENTE</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="top-bar">
+      <div id="phase-bar">
+        <span id="phase-icon">☀️</span>
+        <span id="phase-label">TALLER</span>
+      </div>
+      <div id="game-clock">15:00</div>
+      <div id="card-counter">Día 1 · 0/6</div>
+    </div>
+
+    <div id="resources">
+      <div class="rg" data-r="fortuna">
+        <img class="rg-icon" src="assets/fortuna-icono.jpeg" alt="Fortuna">
+        <div class="rg-bar" id="bar-fortuna">
+          <div class="rg-seg" data-lvl="1"></div>
+          <div class="rg-seg" data-lvl="2"></div>
+          <div class="rg-seg" data-lvl="3"></div>
+          <div class="rg-seg" data-lvl="4"></div>
+          <div class="rg-seg" data-lvl="5"></div>
+          <div class="rg-seg" data-lvl="6"></div>
+          <div class="rg-seg" data-lvl="7"></div>
+          <div class="rg-seg" data-lvl="8"></div>
+        </div>
+      </div>
+      <div class="rg" data-r="fama">
+        <img class="rg-icon" src="assets/fama-icono.jpeg" alt="Fama">
+        <div class="rg-bar" id="bar-fama">
+          <div class="rg-seg" data-lvl="1"></div>
+          <div class="rg-seg" data-lvl="2"></div>
+          <div class="rg-seg" data-lvl="3"></div>
+          <div class="rg-seg" data-lvl="4"></div>
+          <div class="rg-seg" data-lvl="5"></div>
+          <div class="rg-seg" data-lvl="6"></div>
+          <div class="rg-seg" data-lvl="7"></div>
+          <div class="rg-seg" data-lvl="8"></div>
+        </div>
+      </div>
+      <div class="rg" data-r="lealtad">
+        <img class="rg-icon" src="assets/lealtad-icono.jpeg" alt="Lealtad">
+        <div class="rg-bar" id="bar-lealtad">
+          <div class="rg-seg" data-lvl="1"></div>
+          <div class="rg-seg" data-lvl="2"></div>
+          <div class="rg-seg" data-lvl="3"></div>
+          <div class="rg-seg" data-lvl="4"></div>
+          <div class="rg-seg" data-lvl="5"></div>
+          <div class="rg-seg" data-lvl="6"></div>
+          <div class="rg-seg" data-lvl="7"></div>
+          <div class="rg-seg" data-lvl="8"></div>
+        </div>
+      </div>
+      <div class="rg" data-r="prestigio">
+        <img class="rg-icon" src="assets/prestigio-icono.jpeg" alt="Prestigio">
+        <div class="rg-bar" id="bar-prestigio">
+          <div class="rg-seg" data-lvl="1"></div>
+          <div class="rg-seg" data-lvl="2"></div>
+          <div class="rg-seg" data-lvl="3"></div>
+          <div class="rg-seg" data-lvl="4"></div>
+          <div class="rg-seg" data-lvl="5"></div>
+          <div class="rg-seg" data-lvl="6"></div>
+          <div class="rg-seg" data-lvl="7"></div>
+          <div class="rg-seg" data-lvl="8"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="card-zone">
+      <div id="effects-notification"></div>
+      <div id="card">
+        <div class="card-pin" id="card-pin"></div>
+        <div class="card-inner">
+          <div class="card-photo-area">
+            <img class="card-portrait" id="card-portrait" src="assets/halston-portrait.jpeg" alt="">
+          </div>
+          <div class="card-content">
+            <div class="card-char-name" id="card-char-name"></div>
+            <div class="card-char-role" id="card-char-role"></div>
+            <div class="card-dialogue" id="card-dialogue"></div>
+            <div class="card-situation" id="card-situation"></div>
+            <div class="card-effects" id="card-effects">
+              <div class="ce-side" id="ce-left">
+                <div class="ce-head" id="ce-head-l"></div>
+              </div>
+              <div class="ce-divider"></div>
+              <div class="ce-side" id="ce-right">
+                <div class="ce-head" id="ce-head-r"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="night-hud" style="display:none">
+      <div id="substances-section">
+        <div id="substances-label">⛓️ SUSTANCIAS</div>
+        <div id="substances-track">
+          <div id="substances-fill" style="width:100%"></div>
+        </div>
+        <button id="inhale-btn">⬆ INHALAR</button>
+      </div>
+      <button id="leave-btn">🚪 IRSE A CASA</button>
+    </div>
+
+    <div id="cigarette-btn" title="Fumar">🚬</div>
+    <div id="smoke-container"></div>
+
+  </div>
+
+  <!-- ═══════ FIN DEL DÍA ═══════ -->
+  <div id="dayend-overlay">
+    <div class="de-box">
+      <div class="de-clock" id="de-clock">🕘 21:00</div>
+      <div class="de-title">EL TALLER CIERRA</div>
+      <div class="de-text">La jornada terminó. ¿Qué haces esta noche?</div>
+      <div class="de-btns">
+        <button class="de-btn de-fi" onclick="goToParty()">🌙 Ir a Studio 54</button>
+        <button class="de-btn de-home" onclick="goHome()">🛏️ Volver a casa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ GAME OVER ═══════ -->
+  <div id="go-overlay">
+    <div class="go-box">
+      <img class="go-icon" id="go-icon" src="" alt="">
+      <div class="go-title" id="go-title"></div>
+      <p class="go-text" id="go-text"></p>
+      <button class="go-btn" id="go-btn" onclick="handleGameOverBtn()">VOLVER A EMPEZAR</button>
+    </div>
+  </div>
+
+  <!-- ═══════ VICTORIA ═══════ -->
+  <div id="win-overlay">
+    <div class="win-box">
+      <div class="win-title">VERSALLES</div>
+      <p class="win-text">Halston conquistó París. Los americanos demostraron que la moda no tiene fronteras. Esa noche, en el Palacio de Versalles, tu nombre quedó grabado en la historia.</p>
+      <div class="win-sub">TODOS LOS RECURSOS AL MÁXIMO</div>
+      <button class="go-btn" onclick="closeWin()">VOLVER AL INICIO</button>
+    </div>
+  </div>
+
+  <!-- ═══════ INFANCIA ═══════ -->
+  <div id="childhood-screen">
+    <div class="ch-phase" id="ch-phase">IOWA · 1938</div>
+    <div class="ch-zone">
+      <div class="ch-card" id="ch-card">
+        <img class="ch-img" id="ch-img" src="assets/young-roe-halston.jpeg" alt="">
+        <div class="ch-title" id="ch-title"></div>
+        <div class="ch-desc" id="ch-desc"></div>
+        <div class="ch-pg" id="ch-pg"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="che-overlay">
+    <div class="che-box">
+      <p class="che-text" id="che-text"></p>
+      <button class="go-btn" onclick="closeChildhoodEnding()">VOLVER AL INICIO</button>
+    </div>
+  </div>
+
+  <!-- ═══════ COMPRA FORZADA ═══════ -->
+  <div id="buyout-overlay">
+    <div class="buyout-box">
+      <div class="buyout-portrait">
+        <img class="buyout-img" src="assets/norton-simon-ejecutivo.jpeg" alt="">
+      </div>
+      <div class="buyout-title">OFERTA IRRECHAZABLE</div>
+      <div class="buyout-sub">DÍA 3 · NORTON SIMON INC.</div>
+      <div class="buyout-text" id="buyout-text">"Halston, has demostrado tu valía. Pero el negocio es el negocio. Te compro la marca. Cien millones. Nunca volverás a trabajar. Firma aquí."</div>
+      <div class="buyout-hint" id="buyout-hint">DESLIZA PARA ACEPTAR ▶</div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
